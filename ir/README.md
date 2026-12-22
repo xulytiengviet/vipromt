@@ -1,9 +1,11 @@
-# ViPromt IR 0.1.0
+# ViPromt IR 0.2.0
 
-ViPromt là IR cho hai agent trao đổi phép tính số nguyên. Agent gửi một chuỗi,
+[Mở trang tiếng Việt](https://xulytiengviet.github.io/vipromt/) · [Giao thức hỏi đáp VP1 và công cụ vipromt_vi](vi/README.md)
+
+Phần tính toán ViPromt v1 là IR cho hai agent trao đổi phép tính số nguyên. Agent gửi một chuỗi,
 agent nhận kiểm tra và sinh mã đích khi cần. Chỉ có một kết quả i32 cho mỗi
 chương trình. Phiên bản này dùng được cho các phép tính vô hướng, chấm điểm,
-điều kiện và duyệt một hoặc hai dãy. Chưa có số thực, chuỗi, đệ quy, tệp,
+điều kiện và duyệt một hoặc hai dãy. Phần này chưa có số thực, chuỗi, đệ quy, tệp,
 mạng hay chương trình nhiều hàm.
 
 [Đặc tả](SPEC.md) · [24 tác vụ](examples/tasks.mjs) · [Kết quả chi tiết](bench/results.json) · [Sigil v1](../docs/SIGIL-LANGUAGE-REFERENCE.md)
@@ -71,7 +73,7 @@ của máy chủ triển khai. Không đưa endpoint đó ra Internet mà thiế
 
 ## Đo token
 
-24 bài nhỏ tự thiết kế, có ví dụ số học, trit, tích vô hướng, đếm, khoảng cách
+Bảng này đo riêng công cụ số học v1, chưa đo VP1 hoặc chi phí của công cụ tiếng Việt mới. Có 24 bài nhỏ tự thiết kế, có ví dụ số học, trit, tích vô hướng, đếm, khoảng cách
 và trung bình. Mỗi Python lambda viết tay được kiểm tra trên mẫu đi kèm.
 Python tham chiếu dùng số nguyên thông thường trên miền mẫu, không cộng thêm
 mã xử lý tràn. So sánh cũng có biểu thức Python bỏ chữ ký. Kết quả tính trên
@@ -121,4 +123,4 @@ Quy trình CI đối chiếu tệp kết quả với thư viện tiktoken.
 
 - [Sigil tại commit gốc](https://github.com/xulytiengviet/vipromt/tree/9c7de956d926fba2f9d5c0598b35c57fb6399f7f) giữ nguyên Rust/LLVM. Lớp mới dùng đồ thị biểu thức, xuất một tập con hành vi vô hướng và tính mã hợp đồng theo [hash.rs](../compiler/src/hash.rs). Bài kiểm tra [Sigil trên Linux](tests/sigil.sh) biên dịch một hàm tổng bình phương qua LLVM, liên kết C và thử năm cặp số.
 - [ViCore 0.3.0](https://github.com/xulytiengviet/vicore/tree/4d92cb3900cba771e18877ff030d97836b1f123b) được giữ nguyên ba tệp theo [NOTICE](NOTICE). [TinyKk](https://github.com/xulytiengviet/TinyKk/blob/3df024c30e4add54f5aefddae32d14ef8875352a/specs/shared-library.v1.json) chỉ làm danh mục đối chiếu. Không thay đổi ID đặc trưng.
-- [Adapter CVNSS4.0](integrations/vicore.mjs) dùng `annotated(ir,text,converterPath,mode)` tại máy người dùng. ViCore kiểm tra SHA-256, phiên bản 5.0.0-audit-safe và 23 ca tự kiểm thử. Đặt `VIPROMT_CONVERTER` khi chạy kiểm thử tích hợp. Văn bản gốc và ứng viên giải mã nằm ngoài chuỗi IR. Không dùng mã CVSS làm định danh duy nhất và không phát hành kèm bộ chuyển đổi.
+- [Adapter CVNSS4.0](integrations/vicore.mjs) dùng `annotated(ir,text,converterPath,mode)` tại máy người dùng. ViCore kiểm tra SHA-256, phiên bản 5.0.0-audit-safe và 23 ca tự kiểm thử. Đặt `VIPROMT_CONVERTER` khi chạy kiểm thử tích hợp. Văn bản gốc và ứng viên giải mã nằm ngoài chuỗi IR. VP1 sử dụng bản MIT công khai, có cùng mã kiểm tra, trong [vendor/cvnss](vendor/cvnss/).

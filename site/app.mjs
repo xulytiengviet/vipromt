@@ -39,7 +39,7 @@ function openBox(id){
 for(const d of document.querySelectorAll('dialog')){
   const button=document.createElement('button')
   button.type='button';button.setAttribute('aria-label','Đóng');button.className='icon exit'
-  button.innerHTML='<svg><use href="#close"/></svg>'
+  button.innerHTML='<svg><use href="#i-close"/></svg>'
   button.onclick=()=>d.close()
   const p=document.createElement('p')
   p.className='fail';p.hidden=true;p.setAttribute('role','alert')
@@ -212,7 +212,7 @@ listen('send',async()=>{
   if(!request)return
   if(controller){cancel();resetResult('Đã dừng gửi.');return}
   if(!connection){
-    $('instructions').value='Dùng công cụ vipromt_vi của plugin ViPromt IR để đọc packet dưới đây. Giải quyết yêu cầu tiếng Việt trong phạm vi được phép. Gọi lại vipromt_vi với packet gốc và text là câu trả lời bằng tiếng Việt. Chỉ trả nguyên gói VP1! để tôi dán vào trang.\\n\\n'.replaceAll('\\n','\n')+request.wire
+    $('instructions').value='Dùng công cụ vipromt_vi của plugin ViPromt IR để đọc packet dưới đây. Giải quyết yêu cầu tiếng Việt trong phạm vi được phép. Gọi lại vipromt_vi với packet gốc và text là câu trả lời bằng tiếng Việt. Chỉ trả nguyên gói VP1! để tôi dán vào trang.\n\n'+request.wire
     openBox('handoff');return
   }
   dismiss()

@@ -34,7 +34,7 @@ jobs:
         run: bash ir/sigil/native-test.sh
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
@@ -53,6 +53,20 @@ jobs:
           trap 'kill "$pid"' EXIT
           export NODE_PATH="$RUNNER_TEMP/vp-ui/node_modules"
           node site/browser.cjs
+      - name: Check the published GitHub Pages app
+        if: github.ref == 'refs/heads/main' && github.repository == 'xulytiengviet/vipromt'
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/vp-ui/node_modules"
+          export VP_URL="https://xulytiengviet.github.io/vipromt/?build=$GITHUB_SHA"
+          for attempt in {1..24}; do
+            if curl -fsSL --max-time 10 "$VP_URL" -o /tmp/vp-index.html && cmp -s index.html /tmp/vp-index.html; then
+              node site/browser.cjs
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "GitHub Pages has not served the current index.html"
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

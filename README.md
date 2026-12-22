@@ -1,4 +1,16 @@
-# ViPromt IR · LLM ↔ LLM
+# ViPromt IR · Tiếng Việt ↔ Sigil · LLM ↔ LLM
+
+**[Mở trang biên dịch](https://xulytiengviet.github.io/vipromt/)** · [Nhận gói](https://xulytiengviet.github.io/vipromt/#nhan-goi) · [Trao đổi VP1](ir/vi/README.md)
+
+Nhập “Tính tổng bình phương của 3, 4 và 5.” rồi chọn **Biên dịch**.
+ViPromt 0.2 chuyển văn bản qua CVNSS4.0, tạo gói VP1, xuất chương trình
+Sigil và hiển thị “Tổng bình phương là 50.” ngay trên trình duyệt.
+Câu hỏi mở có thể chuyển sang plugin ViPromt IR trong ChatGPT hoặc máy chủ
+LLM tương thích. Không cần nhập khóa API vào GitHub Pages.
+
+Hai nhân WebAssembly được biên dịch từ [mã Sigil](ir/sigil/kernels/) bằng
+trình biên dịch Rust/LLVM trong kho. Tệp `.sigil` của từng thông điệp có thể
+biên dịch bằng chính trình biên dịch đó để phát gói qua stdout.
 
 [Hướng dẫn tiếng Việt và SDK](ir/README.md) · [Đặc tả v1](ir/SPEC.md) · [Số liệu token](ir/bench/results.json)
 
