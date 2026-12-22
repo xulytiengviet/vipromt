@@ -1,0 +1,51 @@
+BEHAVIOR vp-frame
+
+DESCRIPTION
+  Emit a bounded VP1 request or reply and its exact UTF-8 byte count.
+
+CONTRACT
+  INPUT payload bytes 65536
+  INPUT length int 8
+  INPUT kind int 1
+  OUTPUT frame bytes 65536
+  OUTPUT written int 8
+  GUARANTEES pure no_alloc writes_output
+
+HASH 0cae7451
+
+IMPLEMENTATION
+  STORE written 0 8
+  n = LOAD length 8
+  invalid = IGT n 65532 8
+  BRANCH invalid done check-low
+  LABEL check-low
+  empty = ILT n 1 8
+  BRANCH empty done check-kind
+  LABEL check-kind
+  k = LOAD kind 1
+  req = IEQ k 63 1
+  BRANCH req header check-reply
+  LABEL check-reply
+  rep = IEQ k 33 1
+  BRANCH rep header done
+  LABEL header
+  STORE frame 86 1 0
+  STORE frame 80 1 1
+  STORE frame 49 1 2
+  STORE frame k 1 3
+  JUMP copy
+  LABEL copy
+  i = LOAD written 8
+  pos = IADD i 4 8
+  finished = IGE i n 8
+  BRANCH finished finish one-byte
+  LABEL one-byte
+  v = LOAD payload 1 i
+  STORE frame v 1 pos
+  next = IADD i 1 8
+  STORE written next 8
+  JUMP copy
+  LABEL finish
+  STORE written pos 8
+  LABEL done
+END

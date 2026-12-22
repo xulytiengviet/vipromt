@@ -1,0 +1,53 @@
+BEHAVIOR vp-step
+
+DESCRIPTION
+  One signed i32 reduction step. ASCII + - * m M.
+
+CONTRACT
+  INPUT op int 4
+  INPUT left int 4
+  INPUT right int 4
+  OUTPUT result int 4
+  GUARANTEES pure no_alloc writes_output
+
+HASH e5aea64c
+
+IMPLEMENTATION
+  k = LOAD op 4
+  x = LOAD left 4
+  y = LOAD right 4
+  add = IEQ k 43 4
+  BRANCH add sum sub-test
+  LABEL sum
+  a = IADD x y 4
+  STORE result a 4
+  JUMP done
+  LABEL sub-test
+  sub = IEQ k 45 4
+  BRANCH sub diff mul-test
+  LABEL diff
+  b = ISUB x y 4
+  STORE result b 4
+  JUMP done
+  LABEL mul-test
+  mul = IEQ k 42 4
+  BRANCH mul product choose
+  LABEL product
+  c = IMUL x y 4
+  STORE result c 4
+  JUMP done
+  LABEL choose
+  smaller = ILT x y 4
+  minimum = IEQ k 109 4
+  BRANCH minimum lo hi
+  LABEL lo
+  BRANCH smaller take-x take-y
+  LABEL hi
+  BRANCH smaller take-y take-x
+  LABEL take-x
+  STORE result x 4
+  JUMP done
+  LABEL take-y
+  STORE result y 4
+  LABEL done
+END

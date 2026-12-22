@@ -1,0 +1,32 @@
+name: Vietnamese Sigil bridge
+on:
+  push:
+    paths: ['compiler/**', 'ir/sigil/**', 'ir/vi/**', 'site/**', 'index.html', '.github/workflows/vi-sigil.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y llvm-18 llvm-18-dev libpolly-18-dev clang-18 lld-18
+          echo "LLVM_SYS_180_PREFIX=$(llvm-config-18 --prefix)" >> "$GITHUB_ENV"
+          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
+      - name: Compile original Sigil and verify Wasm
+        run: |
+          bash ir/sigil/build.sh /tmp/vipromt.wasm
+          if test -e ir/sigil/vipromt.wasm; then
+            cmp /tmp/vipromt.wasm ir/sigil/vipromt.wasm
+          else
+            echo "VP_WASM=$(base64 -w0 /tmp/vipromt.wasm)"
+          fi
