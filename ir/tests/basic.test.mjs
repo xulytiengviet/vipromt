@@ -82,7 +82,7 @@ test('MCP discover/list, short result, error handling and stdio framing',()=>{
   const rpc=(method,params={})=>({jsonrpc:'2.0',method,id:7,params})
   const call=args=>rpc('tools/call',{name:'vipromt',arguments:args})
   assert.deepEqual(handle(rpc('server/discover')).result.supportedVersions,['2026-07-28'])
-  assert.equal(handle(rpc('tools/list')).result.tools.length,1)
+  assert.deepEqual(handle(rpc('tools/list')).result.tools.map(t=>t.name),['vipromt','vipromt_vi'])
   assert.equal(handle(call({ir:'1: x'})).result.content[0].text,'1:x')
   assert.equal(handle(call({ir:'1:xy+',args:[2,3]})).result.content[0].text,'5')
   assert.match(handle(call({ir:'1:xt',to:'rs'})).result.content[0].text,/pub fn f/)

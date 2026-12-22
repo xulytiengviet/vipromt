@@ -32,3 +32,30 @@ jobs:
           fi
       - name: Compile both Vietnamese directions with the stock compiler
         run: bash ir/sigil/native-test.sh
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: SDK and optional endpoint adapter
+        working-directory: ir
+        run: VIPROMT_CONVERTER="$PWD/vendor/cvnss/converter.js" node --test tests/*.test.mjs ../site/agent.test.mjs
+      - name: Chrome desktop and mobile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vp-ui" --ignore-scripts --no-fund --no-audit playwright-core@1.56.1
+          python3 -m http.server 8091 --bind 127.0.0.1 >/tmp/vp-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          export NODE_PATH="$RUNNER_TEMP/vp-ui/node_modules"
+          node site/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-preview
+          path: /tmp/vp-*.png
+          retention-days: 3

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vipromt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Exchange short ViPromt v1 programs between agents.",
   "repository": "https://github.com/xulytiengviet/vipromt",
   "license": "Apache-2.0"

@@ -1,5 +1,5 @@
 // ViPromt wire v1. A bounded, pure expression DAG, lowered once per stage.
-export const VERSION = '0.1.0'
+export const VERSION = '0.2.0'
 export const LIMITS = Object.freeze({source:4096, wire:512, ops:192, stack:32, samples:4096, work:131072})
 const VARS = 'xyzw'
 const OPS = {

@@ -1,3 +1,5 @@
+import {VI_TOOL,viTool} from '../vi/tool.mjs'
+import {VPError} from '../vi/codec.mjs'
 import {compact, unpack, sample, VERSION, IRError} from './core.mjs'
 import {transpile, TARGETS} from './emit.mjs'
 
@@ -29,11 +31,12 @@ export function handle(req) {
       capabilities:{tools:{}},serverInfo:{name:'vipromt',version:VERSION}
     })
     case 'ping': return rpc(id,{})
-    case 'tools/list': return rpc(id,{tools:[TOOL]})
+    case 'tools/list': return rpc(id,{tools:[TOOL,VI_TOOL]})
     case 'tools/call': {
-      if(params.name!==TOOL.name || !isObject(params.arguments))return fault(id,-32602,'Invalid tool')
+      if(![TOOL.name,VI_TOOL.name].includes(params.name) || !isObject(params.arguments))return fault(id,-32602,'Invalid tool')
       const {ir,to,args}=params.arguments
       try {
+        if(params.name===VI_TOOL.name)return rpc(id,{content:[{type:'text',text:viTool(params.arguments)}]})
         if(Object.keys(params.arguments).some(k=>!['ir','args','to'].includes(k)) ||
            (args!==undefined && to!==undefined))throw new IRError('choose-args-or-to')
         if(typeof ir==='string' && ir.replace(/#[^\r\n]*/g,'').includes(';')) {
@@ -43,7 +46,7 @@ export function handle(req) {
         const text=to!==undefined?transpile(ir,to):args!==undefined?String(sample(ir,args)):compact(ir)
         return rpc(id,{content:[{type:'text',text}]})
       } catch(err) {
-        return rpc(id,{content:[{type:'text',text:err instanceof IRError?err.message:'invalid'}],isError:true})
+        return rpc(id,{content:[{type:'text',text:(err instanceof IRError||err instanceof VPError)?err.message:'invalid'}],isError:true})
       }
     }
     default:return fault(id,-32601,'Method not found')

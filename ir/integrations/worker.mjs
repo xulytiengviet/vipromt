@@ -13,9 +13,12 @@ h2{font-size:1.15rem;margin:32px 0 8px}p{color:#c5cdd3;margin:8px 0}
 pre{background:#182025;padding:18px;border:1px solid #35434a;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 ui-monospace,monospace}
 footer{margin:40px 0;border-top:1px solid #364047;padding-top:18px}a{color:inherit;text-underline-offset:4px}
 </style>
-<main><header><b>VIPROMT / IR</b><span>MCP · v0.1.0</span></header>
+<main><header><b>VIPROMT / IR</b><span>MCP · v0.2.0</span></header>
 <h1>Mã gọn giữa các agent</h1>
 <p>Agent gửi một chuỗi IR. Bên nhận kiểm tra, tính thử hoặc sinh mã Python, Rust, Go, TypeScript và C++20.</p>
+<h2>Trao đổi bằng tiếng Việt</h2>
+<p>Mở <a href="https://xulytiengviet.github.io/vipromt/">trình biên dịch ViPromt</a> để tạo gói VP1 hoặc tải mã Sigil.</p>
+<p>Trong ChatGPT, chọn ViPromt IR và dán gói VP1?. Dùng <code>vipromt_vi</code> với <code>packet</code> để đọc yêu cầu. Thêm <code>text</code> là câu trả lời tiếng Việt để tạo gói VP1! rồi dán vào trang nhận.</p>
 <h2>Dùng trong ChatGPT</h2>
 <p>Chọn plugin <b>ViPromt IR</b> rồi thử yêu cầu sau.</p>
 <pre>Gọi ViPromt để tính tích vô hướng của [1,-1,0,1] và [4,3,7,-2]. Chỉ trả kết quả.</pre>
