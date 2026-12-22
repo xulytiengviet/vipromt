@@ -4,4 +4,8 @@ at 9c7de956d926fba2f9d5c0598b35c57fb6399f7f (pzalutski-pixel/sigil-lang), Apache
 integrations/sigil.mjs is a new Node implementation of the scalar export subset.
 vendor/vicore includes unmodified src/index.cjs, specs/integration.v1.json
 and LICENSE from xulytiengviet/vicore at 4d92cb3900cba771e18877ff030d97836b1f123b,
-Copyright (c) 2026 Long Ngo, MIT. No converter or tokenizer data is distributed.
+Copyright (c) 2026 Long Ngo, MIT. No tokenizer rank file is distributed.
+vendor/cvnss/converter.js is the public, unmodified assets/cvnss-converter.js
+from xulytiengviet/CVNSS4.0 at f20c1df6258a892e1761caea4b887dd68cff8938,
+Copyright (c) 2025 Long Ngo, MIT. See vendor/cvnss/LICENSE.
+SHA-256 8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708

@@ -15,6 +15,7 @@ HASH 0cae7451
 
 IMPLEMENTATION
   STORE written 0 8
+  STORE frame 0 1 0
   n = LOAD length 8
   invalid = IGT n 65532 8
   BRANCH invalid done check-low
